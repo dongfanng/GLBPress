@@ -1,33 +1,80 @@
 import type { Document } from '@gltf-transform/core';
 import { KHRTextureBasisu } from '@gltf-transform/extensions';
 import { scaledSize } from './texture-webp';
-export async function encodeKTX2(document: Document, format: 'etc1s' | 'uastc', limit: number | null, quality: number, progress: (index:number,total:number)=>void = ()=>{}): Promise<void> {
+
+export async function encodeKTX2(
+  document: Document,
+  format: 'etc1s' | 'uastc',
+  limit: number | null,
+  quality: number,
+  progress: (index: number, total: number) => void = () => {},
+): Promise<void> {
   const textures = document.getRoot().listTextures();
   if (!textures.length) return;
+
   const { encodeToKTX2 } = await import('ktx2-encoder');
-  const normalTextures = new Set(document.getRoot().listMaterials().map(material => material.getNormalTexture()).filter(Boolean));
-  for (let i=0; i<textures.length; i++) {
-    const texture = textures[i], bytes = texture.getImage();
-    if (!bytes) { progress(i+1,textures.length); continue; }
-    const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: texture.getMimeType() }));
-    let pixels: Uint8Array, width: number, height: number;
+  const normalTextures = new Set(
+    document
+      .getRoot()
+      .listMaterials()
+      .map(material => material.getNormalTexture())
+      .filter(Boolean),
+  );
+
+  for (let i = 0; i < textures.length; i++) {
+    const texture = textures[i];
+    const bytes = texture.getImage();
+    if (!bytes) {
+      progress(i + 1, textures.length);
+      continue;
+    }
+
+    const bitmap = await createImageBitmap(
+      new Blob([new Uint8Array(bytes)], { type: texture.getMimeType() }),
+    );
+    let pixels: Uint8Array;
+    let width: number;
+    let height: number;
+
     try {
-      [width,height] = scaledSize(bitmap.width, bitmap.height, limit);
-      const canvas = new OffscreenCanvas(width,height), context = canvas.getContext('2d');
-      if (!context) throw new Error('无法创建纹理绘制上下文');
-      context.drawImage(bitmap,0,0,width,height);
-      pixels = new Uint8Array(context.getImageData(0,0,width,height).data);
-    } finally { bitmap.close(); }
-    const normal = normalTextures.has(texture), uastc = normal || format === 'uastc';
-    const wasmUrl = new URL(`${import.meta.env.BASE_URL}wasm/basis/basis_encoder.wasm`, self.location.href).href;
+      [width, height] = scaledSize(bitmap.width, bitmap.height, limit);
+      const canvas = new OffscreenCanvas(width, height);
+      const context = canvas.getContext('2d');
+      if (!context) {
+        throw new Error('无法创建纹理绘制上下文');
+      }
+      context.drawImage(bitmap, 0, 0, width, height);
+      pixels = new Uint8Array(context.getImageData(0, 0, width, height).data);
+    } finally {
+      bitmap.close();
+    }
+
+    const normal = normalTextures.has(texture);
+    const uastc = normal || format === 'uastc';
+    const wasmUrl = new URL(
+      `${import.meta.env.BASE_URL}wasm/basis/basis_encoder.wasm`,
+      self.location.href,
+    ).href;
+
     const output = await encodeToKTX2(pixels, {
-      wasmUrl, isUASTC:uastc, isNormalMap:normal, isPerceptual:!normal, isSetKTX2SRGBTransferFunc:!normal,
-      qualityLevel:Math.max(1,Math.min(255,Math.round(quality))), isKTX2File:true,
-      needSupercompression:uastc, enableRDO:uastc, generateMipmap:true,
-      imageDecoder:async()=>({data:pixels,width,height}),
+      wasmUrl,
+      isUASTC: uastc,
+      isNormalMap: normal,
+      isPerceptual: !normal,
+      isSetKTX2SRGBTransferFunc: !normal,
+      qualityLevel: Math.max(1, Math.min(255, Math.round(quality))),
+      isKTX2File: true,
+      needSupercompression: uastc,
+      enableRDO: uastc,
+      generateMipmap: true,
+      imageDecoder: async () => ({ data: pixels, width, height }),
     });
+
     texture.setImage(output).setMimeType('image/ktx2');
-    progress(i+1,textures.length);
+    progress(i + 1, textures.length);
   }
-  if (textures.some(t=>t.getMimeType()==='image/ktx2')) document.createExtension(KHRTextureBasisu).setRequired(true);
+
+  if (textures.some(texture => texture.getMimeType() === 'image/ktx2')) {
+    document.createExtension(KHRTextureBasisu).setRequired(true);
+  }
 }
