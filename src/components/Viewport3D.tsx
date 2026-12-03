@@ -1,3 +1,6 @@
+import { Grid3X3 } from 'lucide-react';
+import { Button } from './ui/button';
+import { Switch } from './ui/switch';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -64,5 +67,5 @@ export function Viewport3D({original, compressed, onStats}:{original:File|null; 
  };
  useEffect(()=>load(original,0),[original]);
  useEffect(()=>load(compressed,1),[compressed]);
- return <section className="viewport-shell"><div className="viewport-toolbar"><div><button className={active===0?'selected':''} onClick={()=>setActive(0)}>原模型</button><button className={active===1?'selected':''} disabled={!compressed} onClick={()=>setActive(1)}>压缩后</button></div><label><input type="checkbox" checked={wire} onChange={e=>setWire(e.target.checked)}/> 线框</label></div><div ref={host} className="viewport-canvas"/>{!original&&<div className="viewport-placeholder">上传 GLB 模型，开始预览</div>}{error&&<div className="viewport-error">预览失败：{error}</div>}<div className="viewport-hint">拖动旋转 · 右键平移 · 滚轮缩放</div></section>;
+ return <section className="viewport-shell"><div className="viewport-toolbar"><div><Button variant="ghost" className={active===0?'selected':''} onClick={()=>setActive(0)}>原模型</Button><Button variant="ghost" className={active===1?'selected':''} disabled={!compressed} onClick={()=>setActive(1)}>压缩后</Button></div><label><Grid3X3 size={14}/><Switch checked={wire} onCheckedChange={setWire}/> 线框</label></div><div ref={host} className="viewport-canvas"/>{!original&&<div className="viewport-placeholder">上传 GLB 模型，开始预览</div>}{error&&<div className="viewport-error">预览失败：{error}</div>}<div className="viewport-hint">拖动旋转 · 右键平移 · 滚轮缩放</div></section>;
 }

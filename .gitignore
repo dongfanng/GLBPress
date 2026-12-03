@@ -219,3 +219,6 @@ node_modules/
 
 # Generated WASM assets
 public/wasm/
+
+# Application source utilities
+!src/lib/
