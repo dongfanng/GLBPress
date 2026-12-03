@@ -14,7 +14,7 @@ function grid() {
 describe('geometry transforms',()=>{
  for (const [mode, extension] of [['draco','KHR_draco_mesh_compression'],['meshopt','EXT_meshopt_compression'],['quantize','KHR_mesh_quantization'],['none',null]] as const) {
   it(`handles ${mode}`,async()=>{
-   const doc=grid(), config={...compressionPresets.balanced,geometry:mode};
+   const doc=grid(), config={...compressionPresets['web-standard'],geometry:mode};
    await cleanGeometry(doc,config); await compressGeometry(doc,config);
    const names=doc.getRoot().listExtensionsUsed().map(e=>e.extensionName);
    if (extension) expect(names).toContain(extension); else expect(names).toEqual([]);
@@ -22,7 +22,7 @@ describe('geometry transforms',()=>{
   });
  }
  it('reduces a grid in place when simplification is enabled',async()=>{
-  const doc=grid(); await cleanGeometry(doc,{...compressionPresets.balanced,simplify:true,ratio:0.6,error:0.01});
+  const doc=grid(); await cleanGeometry(doc,{...compressionPresets['web-standard'],simplify:true,ratio:0.6,error:0.01});
   expect(doc.getRoot().listMeshes()[0].listPrimitives()[0].getIndices()!.getCount()).toBeLessThan(600);
  });
 });

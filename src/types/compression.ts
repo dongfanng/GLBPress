@@ -1,4 +1,4 @@
-export type PresetId = 'high-fidelity' | 'balanced' | 'ultra-compact';
+export type PresetId = 'web-standard' | 'fast-decode' | 'gpu-ktx2' | 'ultra-compact';
 export type GeometryFormat = 'draco' | 'meshopt' | 'quantize' | 'none';
 export type TextureFormat = 'keep' | 'webp' | 'etc1s' | 'uastc';
 export interface CompressionConfig {

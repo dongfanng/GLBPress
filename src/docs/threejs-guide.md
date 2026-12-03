@@ -123,7 +123,7 @@ export function createGLTFLoader(renderer: THREE.WebGLRenderer) {
 ```ts
 const { loader, dispose } = createGLTFLoader(renderer);
 
-loader.load('/models/your-model_balanced.glb', (gltf) => {
+loader.load('/models/your-model_web-standard.glb', (gltf) => {
   scene.add(gltf.scene);
 });
 
