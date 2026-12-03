@@ -216,3 +216,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 node_modules/
+
+# Generated WASM assets
+public/wasm/
