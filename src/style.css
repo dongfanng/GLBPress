@@ -27,11 +27,19 @@
 .viewport-toolbar label{display:flex;align-items:center;gap:7px}.viewport-toolbar .ui-button.selected{background:var(--primary);color:var(--primary-foreground)}.actions .ui-button{width:100%}.status-top .ui-badge{padding:0;background:transparent;color:inherit}.progress-track{margin:12px 0 8px}.brand-mark{display:flex;align-items:center}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0}
 .header-right .header-note{margin-left:0;flex-shrink:0}
-.header-guide{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.header-guide-btn{height:26px;padding:0 9px;font-size:11px;font-weight:500;gap:5px;border-radius:6px;color:var(--text-primary);background:var(--bg-control);border-color:var(--border-subtle);white-space:nowrap;transition:border-color .15s,background-color .15s,color .15s}
-.header-guide-btn:hover{border-color:#3b5b50;background:#1a2623}
-.header-guide-btn.copied{border-color:var(--primary);color:var(--highlight);background:#123128}
-.header-guide-btn.failed{border-color:var(--danger);color:var(--danger)}
+.header-guide{display:inline-flex;align-items:center;height:26px;border-radius:6px;background:var(--bg-control);border:1px solid var(--border-subtle);overflow:hidden;flex-shrink:0;transition:border-color .15s}
+.header-guide:hover,.header-guide:focus-within{border-color:#3b5b50}
+.header-guide-copy{height:100%;min-width:110px;padding:0 10px;font-size:11px;font-weight:500;gap:6px;border:0;border-radius:0;color:var(--text-primary);background:#192421;white-space:nowrap;transition:background-color .15s,color .15s}
+.header-guide-copy svg{color:var(--text-muted);transition:color .15s}
+.header-guide-copy:hover{background:#202f2b}
+.header-guide-copy:hover svg{color:var(--text-primary)}
+.header-guide-copy.copied{color:var(--highlight);background:#123128}
+.header-guide-copy.copied svg{color:var(--highlight)}
+.header-guide-copy.failed{color:var(--danger);background:rgba(248,113,113,.12)}
+.header-guide-copy.failed svg{color:var(--danger)}
+.header-guide-download{height:100%;width:28px;padding:0;border:0;border-left:1px solid rgba(236,253,245,.2);border-radius:0;background:#111816;color:var(--text-muted);transition:background-color .15s,color .15s}
+.header-guide-download:hover{background:#1a2623;color:var(--text-primary)}
+.header-guide-copy:focus-visible,.header-guide-download:focus-visible{outline-offset:-2px}
 
 /* Centered viewport dropzone inspired by frosted drag overlay */
 @keyframes dropzone-fade-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
