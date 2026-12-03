@@ -1,7 +1,10 @@
-import { Grid3X3 } from 'lucide-react';
+import { Grid3X3, Upload } from 'lucide-react';
+import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Switch } from './ui/switch';
+import { Dropzone } from './Dropzone';
 import { useEffect, useRef, useState } from 'react';
+import type { DragEvent } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -21,8 +24,50 @@ async function hasBasis(blob:Blob) {
  const view=new DataView(header); const size=view.getUint32(12,true); if(view.getUint32(16,true)!==0x4e4f534a || size>blob.size-20) return false;
  const json=JSON.parse(await blob.slice(20,20+size).text()); return (json.extensionsUsed ?? []).includes('KHR_texture_basisu');
 }
-export function Viewport3D({original, compressed, onStats}:{original:File|null; compressed:Blob|null; onStats:(stats:{meshes:number;vertices:number;triangles:number;textures:number})=>void}) {
- const host=useRef<HTMLDivElement>(null), viewer=useRef<Viewer|null>(null); const [active,setActive]=useState<0|1>(0), [wire,setWire]=useState(false), [error,setError]=useState<string|null>(null); const activeRef=useRef(active), wireRef=useRef(wire), statsRef=useRef(onStats); activeRef.current=active; wireRef.current=wire; statsRef.current=onStats;
+export function Viewport3D({original, compressed, onFile, onStats}:{original:File|null; compressed:Blob|null; onFile:(file:File)=>void; onStats:(stats:{meshes:number;vertices:number;triangles:number;textures:number})=>void}) {
+ const host=useRef<HTMLDivElement>(null), viewer=useRef<Viewer|null>(null), fileInput=useRef<HTMLInputElement>(null), dragDepth=useRef(0), fileErrorTimer=useRef<number|null>(null); const [active,setActive]=useState<0|1>(0), [wire,setWire]=useState(false), [error,setError]=useState<string|null>(null), [dragging,setDragging]=useState(false), [fileError,setFileError]=useState<string|null>(null); const activeRef=useRef(active), wireRef=useRef(wire), statsRef=useRef(onStats); activeRef.current=active; wireRef.current=wire; statsRef.current=onStats;
+ useEffect(()=>()=>{if(fileErrorTimer.current!==null)window.clearTimeout(fileErrorTimer.current);},[]);
+ const choose=(candidate?:File)=>{
+  if(!candidate)return;
+  if(!/\.glb$/i.test(candidate.name)){
+   setFileError('仅支持 .glb 格式文件');
+   if(fileErrorTimer.current!==null)window.clearTimeout(fileErrorTimer.current);
+   fileErrorTimer.current=window.setTimeout(()=>setFileError(null),3500);
+   return;
+  }
+  setFileError(null);
+  onFile(candidate);
+ };
+ useEffect(()=>{
+  const isFileDrag=(e:globalThis.DragEvent)=>Boolean(e.dataTransfer&&Array.from(e.dataTransfer.types).includes('Files'));
+  const reset=()=>{dragDepth.current=0;setDragging(false);};
+  const onDragEnter=(e:globalThis.DragEvent)=>{if(!isFileDrag(e))return;e.preventDefault();dragDepth.current+=1;setDragging(true);};
+  const onDragOver=(e:globalThis.DragEvent)=>{if(!isFileDrag(e))return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';};
+  const onDragLeave=(e:globalThis.DragEvent)=>{if(!isFileDrag(e))return;e.preventDefault();dragDepth.current=Math.max(0,dragDepth.current-1);if(dragDepth.current===0)reset();};
+  const onDrop=(e:globalThis.DragEvent)=>{if(!isFileDrag(e))return;e.preventDefault();reset();};
+  window.addEventListener('dragenter',onDragEnter);
+  window.addEventListener('dragover',onDragOver);
+  window.addEventListener('dragleave',onDragLeave);
+  window.addEventListener('drop',onDrop);
+  window.addEventListener('dragend',reset);
+  window.addEventListener('blur',reset);
+  return ()=>{
+   window.removeEventListener('dragenter',onDragEnter);
+   window.removeEventListener('dragover',onDragOver);
+   window.removeEventListener('dragleave',onDragLeave);
+   window.removeEventListener('drop',onDrop);
+   window.removeEventListener('dragend',reset);
+   window.removeEventListener('blur',reset);
+  };
+ },[]);
+ const handleViewportDrop=(e:DragEvent)=>{
+  if(!Array.from(e.dataTransfer.types).includes('Files'))return;
+  e.preventDefault();
+  dragDepth.current=0;
+  setDragging(false);
+  choose(e.dataTransfer.files[0]);
+ };
+ const openPicker=()=>fileInput.current?.click();
  useEffect(()=>{
   const container=host.current!; const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(42,1,0.01,10000); camera.position.set(3,2,3);
@@ -67,5 +112,21 @@ export function Viewport3D({original, compressed, onStats}:{original:File|null; 
  };
  useEffect(()=>load(original,0),[original]);
  useEffect(()=>load(compressed,1),[compressed]);
- return <section className="viewport-shell"><div className="viewport-toolbar"><div><Button variant="ghost" className={active===0?'selected':''} onClick={()=>setActive(0)}>原模型</Button><Button variant="ghost" className={active===1?'selected':''} disabled={!compressed} onClick={()=>setActive(1)}>压缩后</Button></div><label><Grid3X3 size={14}/><Switch checked={wire} onCheckedChange={setWire}/> 线框</label></div><div ref={host} className="viewport-canvas"/>{!original&&<div className="viewport-placeholder">上传 GLB 模型，开始预览</div>}{error&&<div className="viewport-error">预览失败：{error}</div>}<div className="viewport-hint">拖动旋转 · 右键平移 · 滚轮缩放</div></section>;
+ return <section className="viewport-shell" onDrop={handleViewportDrop}>
+  <input ref={fileInput} type="file" accept=".glb" hidden onChange={e=>{choose(e.target.files?.[0]);e.currentTarget.value='';}}/>
+  <div className="viewport-toolbar">
+   <div><Button variant="ghost" className={active===0?'selected':''} onClick={()=>setActive(0)}>原模型</Button><Button variant="ghost" className={active===1?'selected':''} disabled={!compressed} onClick={()=>setActive(1)}>压缩后</Button></div>
+   <div className="viewport-toolbar-right">
+    <Button type="button" variant="ghost" className="viewport-replace-btn" onClick={openPicker} title={original?'更换 GLB 模型':'选择本地 GLB 模型'}><Upload size={13}/><span>{original?'更换模型':'上传模型'}</span></Button>
+    <label><Grid3X3 size={14}/><Switch checked={wire} onCheckedChange={setWire}/> 线框</label>
+   </div>
+  </div>
+  <div ref={host} className="viewport-canvas"/>
+  {!original&&!dragging&&<div className="viewport-placeholder" onClick={openPicker} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPicker();}}}><span>上传 GLB 模型，开始预览</span><small>点击选择本地文件，或直接拖入 .glb</small></div>}
+  {dragging&&<Dropzone hasFile={Boolean(original)}/>}
+  {fileError&&!dragging&&<div className="viewport-toast" role="alert">{fileError}</div>}
+  {original&&original.size>200*1024*1024&&<div className="viewport-notice"><Badge>大文件</Badge> 建议将纹理上限设为 2048 或更低</div>}
+  {error&&<div className="viewport-error">预览失败：{error}</div>}
+  {original&&<div className="viewport-hint">拖动旋转 · 右键平移 · 滚轮缩放</div>}
+ </section>;
 }
