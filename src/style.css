@@ -1022,30 +1022,82 @@ to {
   inset: 0;
   z-index: 2;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  cursor: default
+}
+
+.viewport-empty-card {
+  pointer-events: auto;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-width: 280px;
+  max-width: 340px;
+  padding: 24px 32px;
+  border: 1.5px dashed rgba(138,163,155,.28);
+  border-radius: 12px;
+  background: rgba(15,24,22,.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--text-muted);
-  font-size: 13px;
-  pointer-events: auto;
+  text-align: center;
   cursor: pointer;
-  transition: color .15s ease
+  transition: border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease
 }
 
-.viewport-placeholder:hover {
-  color: var(--text-primary)
+.viewport-empty-card:hover {
+  border-color: rgba(52,211,153,.58);
+  background: rgba(20,34,30,.82);
+  box-shadow: 0 12px 32px rgba(0,0,0,.28),0 0 0 1px rgba(16,185,129,.14);
+  transform: translateY(-1px)
 }
 
-.viewport-placeholder:focus-visible {
+.viewport-empty-card:active {
+  transform: translateY(0)
+}
+
+.viewport-empty-card:focus-visible {
   outline: 2px solid var(--highlight);
-  outline-offset: -4px
+  outline-offset: 2px;
+  border-color: rgba(52,211,153,.58)
 }
 
-.viewport-placeholder small {
+.viewport-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: rgba(16,185,129,.12);
+  border: 1px solid rgba(52,211,153,.22);
+  color: var(--highlight);
+  transition: background-color .18s ease,border-color .18s ease,transform .18s ease
+}
+
+.viewport-empty-card:hover .viewport-empty-icon {
+  background: rgba(16,185,129,.2);
+  border-color: rgba(52,211,153,.42);
+  transform: translateY(-1px)
+}
+
+.viewport-empty-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4
+}
+
+.viewport-empty-subtitle {
   font-size: 11px;
   color: var(--text-muted);
-  opacity: .72
+  opacity: .82;
+  line-height: 1.45
 }
 
 .viewport-dropzone {

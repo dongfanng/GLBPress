@@ -465,20 +465,18 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
       <div ref={host} className="viewport-canvas" />
 
       {!original && !dragging && (
-        <div
-          className="viewport-placeholder"
-          onClick={openPicker}
-          role="button"
-          tabIndex={0}
-          onKeyDown={event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              openPicker();
-            }
-          }}
-        >
-          <span>上传 GLB 模型，开始预览</span>
-          <small>点击选择本地文件，或直接拖入 .glb</small>
+        <div className="viewport-placeholder">
+          <button
+            type="button"
+            className="viewport-empty-card"
+            onClick={openPicker}
+          >
+            <span className="viewport-empty-icon" aria-hidden="true">
+              <Upload size={18} />
+            </span>
+            <strong className="viewport-empty-title">上传 GLB 模型，开始预览</strong>
+            <small className="viewport-empty-subtitle">点击选择本地文件，或直接拖入 .glb</small>
+          </button>
         </div>
       )}
 
