@@ -12,6 +12,11 @@ function isKtx2Format(format: TextureFormat): boolean {
   return format === 'etc1s' || format === 'uastc';
 }
 
+export function clampSimplificationError(value: string): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? Math.max(0, Math.min(1, parsed)) : 0;
+}
+
 export function ControlPanel({
   config,
   onChange,
@@ -115,7 +120,7 @@ export function ControlPanel({
                   max="1"
                   step="0.001"
                   value={config.error}
-                  onChange={e => set('error', Number(e.target.value))}
+                  onChange={e => set('error', clampSimplificationError(e.target.value))}
                 />
               </label>
             </>

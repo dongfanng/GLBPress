@@ -1,16 +1,26 @@
 import { Download, Play, Square } from 'lucide-react';
-import type { ModelStats, ProgressMessage, ResultMessage } from '../types/compression';
+import type { CompressionStage, ModelStats, ProgressMessage, ResultMessage } from '../types/compression';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Progress } from './ui/progress';
 
-const stages: Record<string, string> = {
+const stages: Record<CompressionStage, string> = {
   parse: '解析模型',
   clean: '清理与减面',
   texture: '处理纹理',
   geometry: '压缩几何',
   serialize: '生成 GLB',
 };
+
+export function statusLabel(running: boolean, error: string | null, result: boolean, stage?: CompressionStage): string {
+  return running ? stages[stage ?? 'parse'] : error ? '压缩失败' : result ? '压缩完成' : '准备就绪';
+}
+
+export function sizeChange(before: number, after: number): { text: string; increased: boolean } {
+  if (!before) return { text: '—', increased: false };
+  const change = (1 - after / before) * 100;
+  return { text: `${change < 0 ? '增加' : '减少'} ${Math.abs(change).toFixed(1)}%`, increased: change < 0 };
+}
 
 export function formatBytes(bytes: number): string {
   if (!bytes) return '0 B';
@@ -45,11 +55,8 @@ export function MetricsPanel({
   const before = result?.before ?? stats;
   const after = result?.after;
 
-  const statusText = running
-    ? (stages[progress?.stage ?? 'parse'] ?? '准备中')
-    : result
-      ? '压缩完成'
-      : '准备就绪';
+  const statusText = statusLabel(running, error, !!result, progress?.stage);
+  const change = after && file ? sizeChange(file.size, after.bytes) : null;
 
   const percentText = running ? `${Math.round(progress?.percent ?? 0)}%` : result ? '100%' : '';
   const progressValue = running ? (progress?.percent ?? 0) : result ? 100 : 0;
@@ -67,7 +74,7 @@ export function MetricsPanel({
 
       <div className="status-card">
         <div className="status-top">
-          <span className={`status-dot ${running ? 'busy' : ''}`} />
+          <span className={`status-dot ${running ? 'busy' : error ? 'error' : ''}`} />
           <strong>
             <Badge>{statusText}</Badge>
           </strong>
@@ -88,11 +95,9 @@ export function MetricsPanel({
           {file ? formatBytes(file.size) : '—'} <i>/</i> {after ? formatBytes(after.bytes) : '—'}
         </strong>
       </div>
-      <div className="metric-row">
-        <span>体积减少</span>
-        <strong>
-          {after && file ? `${((1 - after.bytes / file.size) * 100).toFixed(1)}%` : '—'}
-        </strong>
+      <div className={`metric-row metric-row-savings${change?.increased ? ' increase' : ''}`}>
+        <span>体积变化</span>
+        <strong>{change?.text ?? '—'}</strong>
       </div>
       <div className="metric-row">
         <span>网格</span>

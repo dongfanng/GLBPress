@@ -15,7 +15,25 @@
   --warning: #FBBF24;
   color: var(--text-primary);
   background: var(--bg-panel);
-  font-synthesis: none
+  font-synthesis: none;
+  color-scheme: dark;
+  --background: #0F1413;
+  --foreground: #ECFDF5;
+  --card: #151D1B;
+  --card-foreground: #ECFDF5;
+  --popover: #151D1B;
+  --popover-foreground: #ECFDF5;
+  --primary: #10B981;
+  --primary-foreground: #052E16;
+  --secondary: #151D1B;
+  --secondary-foreground: #ECFDF5;
+  --muted: #1A2422;
+  --muted-foreground: #8AA39B;
+  --accent-foreground: #ECFDF5;
+  --border: #24312E;
+  --input: #24312E;
+  --ring: #10B981;
+  --destructive: #F87171
 }
 
 * {
@@ -40,7 +58,7 @@ button:disabled {
   cursor: not-allowed
 }
 
-button:focus-visible,.dropzone:focus-visible,summary:focus-visible {
+button:focus-visible,summary:focus-visible {
   outline: 2px solid var(--highlight);
   outline-offset: 2px
 }
@@ -124,7 +142,11 @@ button:focus-visible,.dropzone:focus-visible,summary:focus-visible {
 
 .left-panel {
   overflow-y: auto;
-  border-right: 1px solid var(--border-subtle)
+  border-right: 1px solid var(--border-subtle);
+  scrollbar-width: thin;
+  scrollbar-color: #3b6254 var(--bg-panel);
+  scrollbar-gutter: stable;
+  padding: 16px 12px 16px 20px
 }
 
 .metrics {
@@ -138,192 +160,13 @@ button:focus-visible,.dropzone:focus-visible,summary:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px
+  margin-bottom: 10px
 }
 
 h2 {
   font-size: 14px;
   margin: 0;
   color: var(--text-primary)
-}
-
-.dropzone {
-  border: 1px dashed #3b5b50;
-  border-radius: 8px;
-  background: var(--bg-control);
-  min-height: 132px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  padding: 14px;
-  color: var(--text-primary);
-  cursor: pointer
-}
-
-.dropzone.dragging {
-  background: #1b352c;
-  border-color: var(--primary)
-}
-
-.dropzone strong {
-  font-size: 12px;
-  overflow-wrap: anywhere
-}
-
-.dropzone span,.dropzone small {
-  font-size: 11px;
-  color: var(--text-muted)
-}
-
-.upload-icon {
-  font-size: 21px;
-  color: var(--highlight);
-  background: #1b352c;
-  border-radius: 50%;
-  height: 34px;
-  width: 34px;
-  display: grid;
-  place-items: center
-}
-
-.dropzone.has-file {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 34px minmax(0,1fr);
-  gap: 3px 10px;
-  text-align: left;
-  padding: 10px
-}
-
-.has-file .upload-icon {
-  grid-row: span 2
-}
-
-.has-file strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap
-}
-
-.divider {
-  height: 1px;
-  background: var(--border-subtle);
-  margin: 20px 0
-}
-
-.preset-list {
-  display: grid;
-  gap: 8px
-}
-
-.preset {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 7px;
-  background: var(--bg-control);
-  color: var(--text-primary)
-}
-
-.preset.active {
-  border-color: var(--primary);
-  background: #123128
-}
-
-.preset strong,.preset small {
-  display: block
-}
-
-.preset strong {
-  font-size: 12px
-}
-
-.preset small {
-  font-size: 10px;
-  color: var(--text-muted);
-  margin-top: 3px
-}
-
-.radio {
-  margin-left: auto;
-  width: 14px;
-  height: 14px;
-  border: 1px solid #58736a;
-  border-radius: 50%
-}
-
-.active .radio {
-  border: 4px solid var(--primary);
-  background: var(--accent-fg)
-}
-
-.badge {
-  font-size: 10px;
-  color: var(--highlight);
-  background: #173a2d;
-  padding: 4px 7px;
-  border-radius: 9px
-}
-
-.advanced {
-  border-top: 1px solid var(--border-subtle);
-  margin-top: 18px;
-  padding-top: 15px;
-  font-size: 12px
-}
-
-.advanced summary {
-  cursor: pointer;
-  list-style: none;
-  font-weight: 600;
-  display: flex;
-  justify-content: space-between
-}
-
-.advanced summary::-webkit-details-marker {
-  display: none
-}
-
-.advanced-fields {
-  display: grid;
-  gap: 12px;
-  margin-top: 15px
-}
-
-.advanced-fields label {
-  display: grid;
-  gap: 6px;
-  color: var(--text-muted);
-  font-size: 11px
-}
-
-.advanced-fields select,.advanced-fields input[type=number] {
-  width: 100%;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-control);
-  color: var(--text-primary);
-  border-radius: 6px;
-  padding: 7px
-}
-
-.advanced-fields .check {
-  display: flex;
-  align-items: center
-}
-
-.advanced-fields input {
-  accent-color: var(--primary)
-}
-
-.advanced-fields input[type=range] {
-  width: 100%
 }
 
 .viewport-shell {
@@ -351,7 +194,8 @@ h2 {
   margin: 18px;
   color: var(--text-primary);
   font-size: 11px;
-  pointer-events: none
+  pointer-events: none;
+  z-index: 5
 }
 
 .viewport-toolbar div,.viewport-toolbar label {
@@ -390,7 +234,16 @@ h2 {
   place-items: center;
   color: var(--text-muted);
   font-size: 13px;
-  pointer-events: none
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  cursor: default
 }
 
 .viewport-error {
@@ -440,12 +293,16 @@ h2 {
   background: var(--warning)
 }
 
+.status-dot.error { background: #ef4444; }
+.metric-row-savings.increase strong { color: #ef4444; }
+
 .progress-track {
   height: 4px;
   border-radius: 4px;
   background: #243c33;
   margin: 12px 0 8px;
-  overflow: hidden
+  overflow: hidden;
+  margin: 12px 0 8px
 }
 
 .progress-track div {
@@ -489,7 +346,7 @@ h2 {
   font-variant-numeric: tabular-nums
 }
 
-.metric-row:nth-of-type(4) strong {
+.metric-row-savings strong {
   color: var(--highlight)
 }
 
@@ -514,38 +371,13 @@ h2 {
   font-weight: 600
 }
 
-.primary {
-  background: var(--primary);
-  color: var(--accent-fg);
-  border-color: var(--primary)!important;
-  display: flex;
-  justify-content: center;
-  gap: 10px
-}
-
-.secondary {
-  background: var(--bg-control);
-  color: var(--text-primary)
-}
-
 .error {
   color: var(--danger);
   font-size: 11px;
   line-height: 1.5
 }
 
-.notice {
-  font-size: 11px;
-  color: var(--warning);
-  line-height: 1.5
-}
-
 /* Keep the configuration panel scrollbar consistent with the dark workspace. */
-.left-panel {
-  scrollbar-width: thin;
-  scrollbar-color: #3b6254 var(--bg-panel)
-}
-
 .left-panel::-webkit-scrollbar {
   width: 8px
 }
@@ -565,71 +397,6 @@ h2 {
 }
 
 /* Keep controls aligned when advanced settings require scrolling. */
-.left-panel {
-  scrollbar-gutter: stable;
-  padding: 16px 12px 16px 20px
-}
-
-.dropzone {
-  min-height: 112px;
-  padding: 10px
-}
-
-.divider {
-  margin: 15px 0
-}
-
-.section-heading {
-  margin-bottom: 10px
-}
-
-.preset-list {
-  gap: 6px
-}
-
-.preset {
-  padding: 8px 12px
-}
-
-.advanced {
-  margin-top: 14px;
-  padding-top: 12px
-}
-
-.advanced-fields {
-  gap: 8px;
-  margin-top: 10px
-}
-
-.advanced-fields label {
-  gap: 4px
-}
-
-.advanced-fields select,.advanced-fields input[type=number] {
-  padding: 6px 7px
-}
-
-:root {
-  color-scheme: dark;
-  --background: #0F1413;
-  --foreground: #ECFDF5;
-  --card: #151D1B;
-  --card-foreground: #ECFDF5;
-  --popover: #151D1B;
-  --popover-foreground: #ECFDF5;
-  --primary: #10B981;
-  --primary-foreground: #052E16;
-  --secondary: #151D1B;
-  --secondary-foreground: #ECFDF5;
-  --muted: #1A2422;
-  --muted-foreground: #8AA39B;
-  --accent-foreground: #ECFDF5;
-  --border: #24312E;
-  --input: #24312E;
-  --ring: #10B981;
-  --destructive: #F87171
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -821,31 +588,6 @@ h2 {
   background: var(--border)
 }
 
-.advanced-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  font-weight: 600;
-  text-align: left
-}
-
-.advanced-trigger svg {
-  transition: transform .15s
-}
-
-.advanced-trigger svg.expanded {
-  transform: rotate(180deg)
-}
-
-.advanced-fields[data-state=closed] {
-  display: none
-}
-
-.advanced-fields .check {
-  gap: 8px
-}
-
 .viewport-toolbar label {
   display: flex;
   align-items: center;
@@ -865,10 +607,6 @@ h2 {
   padding: 0;
   background: transparent;
   color: inherit
-}
-
-.progress-track {
-  margin: 12px 0 8px
 }
 
 .brand-mark {
@@ -984,10 +722,6 @@ to {
   }
 }
 
-.viewport-toolbar {
-  z-index: 5
-}
-
 .viewport-toolbar .viewport-toolbar-right {
   display: flex;
   align-items: center;
@@ -1015,18 +749,6 @@ to {
   border-color: #3b5b50;
   background: #1a2623;
   color: var(--highlight)
-}
-
-.viewport-placeholder {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  pointer-events: none;
-  cursor: default
 }
 
 .viewport-empty-card {

@@ -58,6 +58,7 @@ export function useCompressor() {
           }
 
           setRunning(false);
+          setProgress(null);
           worker.terminate();
           workerRef.current = null;
           if (message.type === 'result') {
@@ -70,6 +71,7 @@ export function useCompressor() {
         worker.onerror = event => {
           if (id !== idRef.current) return;
           setRunning(false);
+          setProgress(null);
           setError(event.message || 'Worker 运行失败');
           worker.terminate();
           workerRef.current = null;
@@ -79,6 +81,7 @@ export function useCompressor() {
       } catch (err) {
         if (id === idRef.current) {
           setRunning(false);
+          setProgress(null);
           setError(err instanceof Error ? err.message : String(err));
         }
       }

@@ -22,6 +22,7 @@ interface Viewer {
   ktx: KTX2Loader | null;
   groups: [THREE.Object3D | null, THREE.Object3D | null];
   token: number[];
+  updateRendering: () => void;
 }
 
 interface ViewportStats {
@@ -65,10 +66,13 @@ function disposeModel(model: THREE.Object3D): void {
     material.dispose();
   }
 
+  const sources = new Set<THREE.Source>();
   for (const texture of textures) {
-    const source = texture.source.data as { close?: () => void } | undefined;
-    source?.close?.();
+    sources.add(texture.source);
     texture.dispose();
+  }
+  for (const source of sources) {
+    (source.data as { close?: () => void } | undefined)?.close?.();
   }
 
   for (const geometry of geometries) {
@@ -243,6 +247,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
       ktx: null,
       groups: [null, null],
       token: [0, 0],
+      updateRendering: () => {},
     };
     viewer.current = state;
 
@@ -253,24 +258,34 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
       renderer.setSize(width, height);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      state.updateRendering();
     };
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(container);
-    resize();
-
     let frame = 0;
     const animate = () => {
+      frame = 0;
+      if (document.hidden || !state.groups.some(Boolean)) return;
       frame = requestAnimationFrame(animate);
       controls.update();
       renderer.render(scene, camera);
     };
-    animate();
+    state.updateRendering = () => {
+      if (document.hidden || !state.groups.some(Boolean)) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!frame) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener('visibilitychange', state.updateRendering);
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    resize();
 
     return () => {
       state.token[0]++;
       state.token[1]++;
       cancelAnimationFrame(frame);
+      document.removeEventListener('visibilitychange', state.updateRendering);
       observer.disconnect();
       for (const group of state.groups) {
         if (group) disposeModel(group);
@@ -298,6 +313,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
     state.groups.forEach((group, index) => {
       if (group) group.visible = index === active;
     });
+    state.updateRendering();
   }, [active, original, compressed]);
 
   useEffect(() => {
@@ -306,6 +322,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
     state.groups.forEach(group => {
       if (group) applyWireframe(group, wire);
     });
+    state.updateRendering();
   }, [wire, active, original, compressed]);
 
   const load = (blob: Blob | null, index: 0 | 1) => {
@@ -318,6 +335,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
       state.scene.remove(oldGroup);
       disposeModel(oldGroup);
       state.groups[index] = null;
+      state.updateRendering();
     }
 
     if (!blob) return;
@@ -352,12 +370,13 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
         state.groups[index] = group;
         group.visible = index === activeRef.current;
         state.scene.add(group);
+        state.updateRendering();
 
         if (index === 0) {
           let meshes = 0;
           let vertices = 0;
           let triangles = 0;
-          const textures = new Set<THREE.Texture>();
+          const textures = new Set<THREE.Source>();
 
           group.traverse(object => {
             const mesh = object as THREE.Mesh;
@@ -372,7 +391,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
             for (const material of materials) {
               for (const value of Object.values(material)) {
                 if (value instanceof THREE.Texture) {
-                  textures.add(value);
+                  textures.add(value.source);
                 }
               }
             }
