@@ -64,9 +64,11 @@ export function MetricsPanel({
   const statusDetail =
     running && progress?.textureCount
       ? `纹理 ${progress.textureIndex} / ${progress.textureCount}`
-      : result
-        ? `耗时 ${(result.elapsedMs / 1000).toFixed(1)} 秒`
-        : '选择模型和压缩参数后开始';
+      : error
+        ? '压缩未完成，请检查下方错误信息后重试'
+        : result
+          ? `耗时 ${(result.elapsedMs / 1000).toFixed(1)} 秒`
+          : '选择模型和压缩参数后开始';
 
   return (
     <aside className="metrics">
@@ -74,7 +76,7 @@ export function MetricsPanel({
 
       <div className="status-card">
         <div className="status-top">
-          <span className={`status-dot ${running ? 'busy' : error ? 'error' : ''}`} />
+          <span className={`status-dot ${running ? 'busy' : error ? 'failed' : ''}`} />
           <strong>
             <Badge>{statusText}</Badge>
           </strong>

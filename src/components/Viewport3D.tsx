@@ -272,6 +272,9 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
       if (document.hidden || !state.groups.some(Boolean)) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
+        if (!state.groups.some(Boolean)) {
+          renderer.render(scene, camera);
+        }
       } else if (!frame) {
         frame = requestAnimationFrame(animate);
       }

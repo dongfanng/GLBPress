@@ -187,15 +187,14 @@ h2 {
 
 .viewport-toolbar {
   position: relative;
-  z-index: 1;
+  z-index: 5;
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin: 18px;
   color: var(--text-primary);
   font-size: 11px;
-  pointer-events: none;
-  z-index: 5
+  pointer-events: none
 }
 
 .viewport-toolbar div,.viewport-toolbar label {
@@ -230,18 +229,13 @@ h2 {
 .viewport-placeholder {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--text-muted);
-  font-size: 13px;
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  color: var(--text-muted);
+  font-size: 13px;
   pointer-events: none;
   cursor: default
 }
@@ -293,16 +287,20 @@ h2 {
   background: var(--warning)
 }
 
-.status-dot.error { background: #ef4444; }
-.metric-row-savings.increase strong { color: #ef4444; }
+.status-dot.failed {
+  background: var(--danger)
+}
+
+.metric-row-savings.increase strong {
+  color: var(--danger)
+}
 
 .progress-track {
   height: 4px;
   border-radius: 4px;
   background: #243c33;
   margin: 12px 0 8px;
-  overflow: hidden;
-  margin: 12px 0 8px
+  overflow: hidden
 }
 
 .progress-track div {
