@@ -21,13 +21,7 @@ export async function encodeWebP(
   for (let i = 0; i < textures.length; i++) {
     const texture = textures[i];
     const bytes = texture.getImage();
-    if (!bytes) {
-      progress(i + 1, textures.length);
-      continue;
-    }
-
-    const size = texture.getMimeType() === 'image/webp' ? texture.getSize() : null;
-    if (texture.getMimeType() === 'image/webp' && size && (!limit || Math.max(...size) <= limit)) {
+    if (!bytes || texture.getMimeType() === 'image/ktx2') {
       progress(i + 1, textures.length);
       continue;
     }
@@ -63,5 +57,8 @@ export async function encodeWebP(
 
   if (textures.some(texture => texture.getMimeType() === 'image/webp')) {
     document.createExtension(EXTTextureWebP).setRequired(true);
+  }
+  if (!textures.some(texture => texture.getMimeType() === 'image/ktx2')) {
+    document.getRoot().listExtensionsUsed().find(ext => ext.extensionName === 'KHR_texture_basisu')?.dispose();
   }
 }

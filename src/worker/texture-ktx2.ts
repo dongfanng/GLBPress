@@ -20,11 +20,17 @@ export async function encodeKTX2(
       .map(material => material.getNormalTexture())
       .filter(Boolean),
   );
+  const srgbTextures = new Set(
+    document.getRoot().listMaterials().flatMap(material => [
+      material.getBaseColorTexture(),
+      material.getEmissiveTexture(),
+    ]).filter(Boolean),
+  );
 
   for (let i = 0; i < textures.length; i++) {
     const texture = textures[i];
     const bytes = texture.getImage();
-    if (!bytes) {
+    if (!bytes || texture.getMimeType() === 'image/ktx2') {
       progress(i + 1, textures.length);
       continue;
     }
@@ -60,8 +66,8 @@ export async function encodeKTX2(
       wasmUrl,
       isUASTC: uastc,
       isNormalMap: normal,
-      isPerceptual: !normal,
-      isSetKTX2SRGBTransferFunc: !normal,
+      isPerceptual: srgbTextures.has(texture) && !normal,
+      isSetKTX2SRGBTransferFunc: srgbTextures.has(texture) && !normal,
       qualityLevel: Math.max(1, Math.min(255, Math.round(quality))),
       isKTX2File: true,
       needSupercompression: uastc,
@@ -76,5 +82,8 @@ export async function encodeKTX2(
 
   if (textures.some(texture => texture.getMimeType() === 'image/ktx2')) {
     document.createExtension(KHRTextureBasisu).setRequired(true);
+  }
+  if (!textures.some(texture => texture.getMimeType() === 'image/webp')) {
+    document.getRoot().listExtensionsUsed().find(ext => ext.extensionName === 'EXT_texture_webp')?.dispose();
   }
 }

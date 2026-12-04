@@ -41,6 +41,16 @@ function createGridDocument(): Document {
 }
 
 describe('geometry transforms', () => {
+  for (const [from, to] of [['draco', 'none'], ['meshopt', 'none'], ['draco', 'meshopt'], ['meshopt', 'draco']] as const) {
+    it(`switches from ${from} to ${to}`, async () => {
+      const doc = createGridDocument();
+      await compressGeometry(doc, { ...compressionPresets['web-standard'], geometry: from });
+      await compressGeometry(doc, { ...compressionPresets['web-standard'], geometry: to });
+      const names = doc.getRoot().listExtensionsUsed().map(ext => ext.extensionName);
+      expect(names).not.toContain(from === 'draco' ? 'KHR_draco_mesh_compression' : 'EXT_meshopt_compression');
+      if (to !== 'none') expect(names).toContain(to === 'draco' ? 'KHR_draco_mesh_compression' : 'EXT_meshopt_compression');
+    });
+  }
   const modes = [
     ['draco', 'KHR_draco_mesh_compression'],
     ['meshopt', 'EXT_meshopt_compression'],
