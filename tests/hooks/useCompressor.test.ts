@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const harness = vi.hoisted(() => ({ setters: [] as ReturnType<typeof vi.fn>[] }));
 vi.mock('react', () => ({
@@ -25,6 +25,7 @@ class MockWorker {
 
 describe('useCompressor progress', () => {
   beforeEach(() => { harness.setters = []; vi.stubGlobal('Worker', MockWorker); });
+  afterEach(() => vi.unstubAllGlobals());
   const file = { arrayBuffer: () => Promise.resolve(new ArrayBuffer(1)) } as File;
   const config = compressionPresets['web-standard'];
 
