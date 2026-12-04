@@ -12,7 +12,7 @@ export async function encodeKTX2(
   const textures = document.getRoot().listTextures();
   if (!textures.length) return;
 
-  const { encodeToKTX2 } = await import('ktx2-encoder');
+  let encodeToKTX2: (typeof import('ktx2-encoder'))['encodeToKTX2'] | null = null;
   const normalTextures = new Set(
     document
       .getRoot()
@@ -61,6 +61,10 @@ export async function encodeKTX2(
       `${import.meta.env.BASE_URL}wasm/basis/basis_encoder.wasm`,
       self.location.href,
     ).href;
+
+    if (!encodeToKTX2) {
+      ({ encodeToKTX2 } = await import('ktx2-encoder'));
+    }
 
     const output = await encodeToKTX2(pixels, {
       wasmUrl,
