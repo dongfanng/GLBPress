@@ -225,10 +225,13 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x46536a, 2));
-    const light = new THREE.DirectionalLight(0xffffff, 2.5);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7f7b, 2.2));
+    const light = new THREE.DirectionalLight(0xffffff, 2.4);
     light.position.set(5, 8, 6);
     scene.add(light);
+    const fillLight = new THREE.DirectionalLight(0xdff5ee, 1.1);
+    fillLight.position.set(-5, 3, -4);
+    scene.add(fillLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;

@@ -2,13 +2,16 @@
 
 :root {
   font-family: Inter,"Segoe UI","Microsoft YaHei",sans-serif;
-  --bg-panel: #0F1413;
-  --bg-control: #151D1B;
-  --bg-viewport: radial-gradient(circle at 50% 45%,#1E2926 0%,#0F1514 100%);
-  --border-subtle: #24312E;
-  --text-primary: #ECFDF5;
-  --text-muted: #8AA39B;
-  --accent: #1E2926;
+  --bg-panel: #18211F;
+  --bg-control: #212D2A;
+  --bg-surface-hover: #2B3B37;
+  --bg-surface-active: #1E463A;
+  --border-hover: #4B6A61;
+  --bg-viewport: radial-gradient(circle at 50% 45%, #2D3D39 0%, #1C2724 100%);
+  --border-subtle: #354843;
+  --text-primary: #F0FDF7;
+  --text-muted: #A7C0B8;
+  --accent: #283733;
   --accent-fg: #052E16;
   --highlight: #34D399;
   --danger: #F87171;
@@ -17,21 +20,21 @@
   background: var(--bg-panel);
   font-synthesis: none;
   color-scheme: dark;
-  --background: #0F1413;
-  --foreground: #ECFDF5;
-  --card: #151D1B;
-  --card-foreground: #ECFDF5;
-  --popover: #151D1B;
-  --popover-foreground: #ECFDF5;
+  --background: #18211F;
+  --foreground: #F0FDF7;
+  --card: #212D2A;
+  --card-foreground: #F0FDF7;
+  --popover: #212D2A;
+  --popover-foreground: #F0FDF7;
   --primary: #10B981;
   --primary-foreground: #052E16;
-  --secondary: #151D1B;
-  --secondary-foreground: #ECFDF5;
-  --muted: #1A2422;
-  --muted-foreground: #8AA39B;
-  --accent-foreground: #ECFDF5;
-  --border: #24312E;
-  --input: #24312E;
+  --secondary: #212D2A;
+  --secondary-foreground: #F0FDF7;
+  --muted: #283733;
+  --muted-foreground: #A7C0B8;
+  --accent-foreground: #F0FDF7;
+  --border: #354843;
+  --input: #354843;
   --ring: #10B981;
   --destructive: #F87171
 }
@@ -54,7 +57,7 @@ button {
 }
 
 button:disabled {
-  opacity: .4;
+  opacity: .52;
   cursor: not-allowed
 }
 
@@ -199,7 +202,7 @@ h2 {
 
 .viewport-toolbar div,.viewport-toolbar label {
   pointer-events: auto;
-  background: #0f1816dd;
+  background: rgba(24,33,31,.87);
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
   padding: 4px
@@ -350,7 +353,7 @@ h2 {
 
 .metric-row i {
   font-style: normal;
-  color: #526b62;
+  color: var(--text-muted);
   padding: 0 3px
 }
 
@@ -487,7 +490,7 @@ h2 {
 }
 
 .ui-select-item[data-highlighted],.ui-select-item[data-state=checked] {
-  background: #123128;
+  background: var(--bg-surface-active);
   color: var(--primary)
 }
 
@@ -533,7 +536,7 @@ h2 {
   position: relative;
   width: 30px;
   height: 18px;
-  border: 1px solid #426055;
+  border: 1px solid var(--border-hover);
   border-radius: 999px;
   background: #243c33;
   flex-shrink: 0
@@ -576,7 +579,7 @@ h2 {
 .ui-badge {
   font-size: 10px;
   color: var(--highlight);
-  background: #173a2d;
+  background: var(--bg-surface-active);
   padding: 4px 7px;
   border-radius: 9px
 }
@@ -638,7 +641,7 @@ h2 {
 }
 
 .header-guide:hover,.header-guide:focus-within {
-  border-color: #3b5b50
+  border-color: var(--border-hover)
 }
 
 .header-guide-copy {
@@ -651,7 +654,7 @@ h2 {
   border: 0;
   border-radius: 0;
   color: var(--text-primary);
-  background: #192421;
+  background: var(--bg-surface-hover);
   white-space: nowrap;
   transition: background-color .15s,color .15s
 }
@@ -662,7 +665,7 @@ h2 {
 }
 
 .header-guide-copy:hover {
-  background: #202f2b
+  background: var(--bg-surface-hover)
 }
 
 .header-guide-copy:hover svg {
@@ -671,7 +674,7 @@ h2 {
 
 .header-guide-copy.copied {
   color: var(--highlight);
-  background: #123128
+  background: var(--bg-surface-active)
 }
 
 .header-guide-copy.copied svg {
@@ -694,13 +697,13 @@ h2 {
   border: 0;
   border-left: 1px solid rgba(236,253,245,.2);
   border-radius: 0;
-  background: #111816;
+  background: var(--bg-control);
   color: var(--text-muted);
   transition: background-color .15s,color .15s
 }
 
 .header-guide-download:hover {
-  background: #1a2623;
+  background: var(--bg-surface-hover);
   color: var(--text-primary)
 }
 
@@ -732,7 +735,7 @@ to {
 
 .viewport-toolbar .viewport-replace-btn {
   pointer-events: auto;
-  background: #0f1816dd;
+  background: rgba(24,33,31,.87);
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
   padding: 8px 12px;
@@ -744,8 +747,8 @@ to {
 }
 
 .viewport-toolbar .viewport-replace-btn:hover {
-  border-color: #3b5b50;
-  background: #1a2623;
+  border-color: var(--border-hover);
+  background: var(--bg-surface-hover);
   color: var(--highlight)
 }
 
@@ -759,9 +762,9 @@ to {
   min-width: 280px;
   max-width: 340px;
   padding: 24px 32px;
-  border: 1.5px dashed rgba(138,163,155,.28);
+  border: 1.5px dashed rgba(167,192,184,.28);
   border-radius: 12px;
-  background: rgba(15,24,22,.62);
+  background: rgba(30,42,39,.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--text-muted);
@@ -772,7 +775,7 @@ to {
 
 .viewport-empty-card:hover {
   border-color: rgba(52,211,153,.58);
-  background: rgba(20,34,30,.82);
+  background: rgba(43,59,55,.92);
   box-shadow: 0 12px 32px rgba(0,0,0,.28),0 0 0 1px rgba(16,185,129,.14);
   transform: translateY(-1px)
 }
@@ -816,7 +819,7 @@ to {
 .viewport-empty-subtitle {
   font-size: 11px;
   color: var(--text-muted);
-  opacity: .82;
+  opacity: .92;
   line-height: 1.45
 }
 
@@ -829,7 +832,7 @@ to {
   justify-content: center;
   padding: 32px;
   pointer-events: none;
-  background: rgba(12,18,17,.74);
+  background: rgba(24,33,31,.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: inset 0 0 0 1.5px rgba(52,211,153,.35);
@@ -896,7 +899,7 @@ to {
   bottom: 4px;
   background: linear-gradient(135deg,#34D399 0%,#059669 100%);
   transform: translateX(-50%) translateY(-2px);
-  box-shadow: 0 14px 28px rgba(16,185,129,.26),0 0 0 2px rgba(15,20,19,.55)
+  box-shadow: 0 14px 28px rgba(16,185,129,.26),0 0 0 2px rgba(24,33,31,.55)
 }
 
 .dropzone-title {
@@ -924,7 +927,7 @@ to {
   border-radius: 999px;
   font-size: 12px;
   color: var(--danger);
-  background: rgba(15,24,22,.92);
+  background: rgba(24,33,31,.95);
   border: 1px solid rgba(248,113,113,.35);
   backdrop-filter: blur(8px);
   pointer-events: none
@@ -943,7 +946,7 @@ to {
   border-radius: 999px;
   font-size: 11px;
   color: var(--warning);
-  background: rgba(15,24,22,.88);
+  background: rgba(24,33,31,.92);
   border: 1px solid rgba(251,191,36,.28);
   backdrop-filter: blur(8px);
   pointer-events: none;
@@ -1006,13 +1009,13 @@ to {
 }
 
 .template-chip:hover {
-  border-color: #3b5b50;
-  background: #192421
+  border-color: var(--border-hover);
+  background: var(--bg-surface-hover)
 }
 
 .template-chip.active {
   border-color: var(--primary);
-  background: #123128
+  background: var(--bg-surface-active)
 }
 
 .template-chip strong {
@@ -1083,7 +1086,7 @@ to {
 .sub-collapsible {
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
-  background: #121917;
+  background: var(--bg-control);
   padding: 7px 9px
 }
 
