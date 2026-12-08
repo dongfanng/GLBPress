@@ -497,7 +497,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
             onClick={openPicker}
           >
             <span className="viewport-empty-icon" aria-hidden="true">
-              <Upload size={18} />
+              <Upload size={20} />
             </span>
             <strong className="viewport-empty-title">上传 GLB 模型，开始预览</strong>
             <small className="viewport-empty-subtitle">点击选择本地文件，或直接拖入 .glb</small>

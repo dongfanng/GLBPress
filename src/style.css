@@ -236,7 +236,7 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 24px 24px 10vh;
   color: var(--text-muted);
   font-size: 13px;
   pointer-events: none;
@@ -758,12 +758,12 @@ to {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 280px;
-  max-width: 340px;
-  padding: 24px 32px;
+  gap: 7px;
+  width: min(100%, 380px);
+  min-height: 200px;
+  padding: 32px 36px;
   border: 1.5px dashed rgba(167,192,184,.28);
-  border-radius: 12px;
+  border-radius: 14px;
   background: rgba(30,42,39,.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -793,10 +793,10 @@ to {
 .viewport-empty-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   margin-bottom: 6px;
-  border-radius: 10px;
+  border-radius: 11px;
   background: rgba(16,185,129,.12);
   border: 1px solid rgba(52,211,153,.22);
   color: var(--highlight);
@@ -810,14 +810,14 @@ to {
 }
 
 .viewport-empty-title {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4
 }
 
 .viewport-empty-subtitle {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   opacity: .92;
   line-height: 1.45
@@ -1255,8 +1255,9 @@ to {
 
   .viewport-empty-card {
     min-width: 0;
-    width: min(100%,340px);
-    padding: 20px
+    min-height: 168px;
+    width: min(100%, 340px);
+    padding: 24px 20px
   }
 
   .viewport-hint {
