@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter,"Segoe UI","Microsoft YaHei",sans-serif;
+  --bg-panel: #18211F;
+  --bg-control: #212D2A;
+  --bg-surface-hover: #2B3B37;
+  --bg-surface-active: #1E463A;
+  --border-hover: #4B6A61;
+  --bg-viewport: radial-gradient(circle at 50% 45%, #2D3D39 0%, #1C2724 100%);
+  --border-subtle: #354843;
+  --text-primary: #F0FDF7;
+  --text-muted: #A7C0B8;
+  --accent-fg: #052E16;
+  --highlight: #34D399;
+  --danger: #F87171;
+  --warning: #FBBF24;
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  font-synthesis: none;
+  color-scheme: dark;
+  --primary: #10B981;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html,body,#root {
+  height: 100%;
+  margin: 0
+}
+
+button,input,select {
+  font: inherit
+}
+
+button {
+  cursor: pointer
+}
+
+button:disabled {
+  opacity: .52;
+  cursor: not-allowed
+}
+
+button:focus-visible,summary:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px
+}
