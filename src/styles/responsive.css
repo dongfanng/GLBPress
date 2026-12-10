@@ -90,7 +90,7 @@
   }
 
   .viewport-toolbar {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
     margin: 12px
   }
@@ -100,12 +100,20 @@
   }
 
   .viewport-toolbar .viewport-replace-btn {
-    padding: 7px 9px
+    padding: 7px 8px
   }
 
-  .viewport-toolbar label {
-    padding: 7px 9px;
-    gap: 5px
+  .viewport-toolbar .viewport-toolbar-right {
+    gap: 4px
+  }
+
+  .viewport-toolbar .viewport-display-toggle {
+    display: flex;
+    padding: 3px
+  }
+
+  .viewport-toolbar .viewport-display-toggle .ui-button {
+    padding: 6px
   }
 
   .viewport-placeholder {
@@ -113,10 +121,14 @@
   }
 
   .viewport-empty-card {
+    --empty-card-offset: 0px;
     min-width: 0;
-    min-height: 168px;
-    width: min(100%, 340px);
-    padding: 24px 20px
+    width: min(100%, 300px);
+    padding: 8px
+  }
+
+  .viewport-empty-inner {
+    padding: 16px 10px
   }
 
   .viewport-hint {

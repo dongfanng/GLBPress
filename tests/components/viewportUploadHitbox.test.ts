@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const root = resolve(import.meta.dirname, '../..');
 const viewportSource = readFileSync(resolve(root, 'src/components/Viewport3D.tsx'), 'utf8');
-const stylesheet = readFileSync(resolve(root, 'src/style.css'), 'utf8');
+const stylesheet = readFileSync(resolve(root, 'src/styles/viewport.css'), 'utf8');
 
 function extractLastCssRule(css: string, selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -25,6 +25,16 @@ describe('Viewport3D empty-state upload hitbox', () => {
     );
     expect(viewportSource).toContain('上传 GLB 模型，开始预览');
     expect(viewportSource).toContain('点击选择本地文件，或直接拖入 .glb');
+    expect(viewportSource).toMatch(/className="viewport-empty-card"[\s\S]*?<span className="viewport-empty-inner">[\s\S]*?viewport-empty-icon[\s\S]*?<\/button>/);
+    expect(extractLastCssRule(stylesheet, '.viewport-empty-inner')).toContain('dashed');
+    expect(extractLastCssRule(stylesheet, '.viewport-empty-card')).toContain('solid');
+  });
+
+  it('provides independent accessible grid and wireframe toggles with on-demand redraw', () => {
+    expect(viewportSource).toContain('role="group" aria-label="视图显示"');
+    expect(viewportSource).toMatch(/aria-label="网格"[^>]*aria-pressed=\{showGrid\}/);
+    expect(viewportSource).toMatch(/aria-label="线框"[^>]*aria-pressed=\{wire\}/);
+    expect(viewportSource).toMatch(/state\.grid\.visible = showGrid;\s*state\.updateRendering\(\)/);
   });
 
   it('preserves full-viewport file drop, toolbar upload button, drag overlay, and extension error toast', () => {

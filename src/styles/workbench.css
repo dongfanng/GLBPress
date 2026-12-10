@@ -6,7 +6,8 @@
 }
 
 .status-card {
-  background: var(--bg-control);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 14px;
@@ -86,6 +87,7 @@
   color: var(--text-primary);
   font-weight: 600;
   text-align: right;
+  font-family: ui-monospace, Consolas, monospace;
   font-variant-numeric: tabular-nums
 }
 
@@ -122,6 +124,21 @@
 
 .actions .ui-button {
   width: 100%
+}
+
+.actions .ui-button-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+  box-shadow: var(--glow-primary)
+}
+
+.actions .ui-button-secondary {
+  background: var(--bg-control-gradient);
+  border-color: var(--border-hover)
+}
+
+.actions .ui-button:disabled {
+  opacity: .65;
+  box-shadow: none
 }
 
 .status-top .ui-badge {
@@ -190,8 +207,9 @@
 }
 
 .template-chip.active {
-  border-color: var(--primary);
-  background: var(--bg-surface-active)
+  border-color: var(--border-active);
+  background: var(--bg-surface-active);
+  box-shadow: inset 0 0 14px rgba(16,185,129,.08), 0 0 12px rgba(16,185,129,.13)
 }
 
 .template-chip strong {
@@ -260,9 +278,19 @@
 }
 
 .sub-collapsible {
+  color: var(--text-muted);
+  font-size: 11px
+}
+
+.sub-label {
+  display: block;
+  margin-bottom: 5px
+}
+
+.sub-trigger {
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
-  background: var(--bg-control);
+  background: var(--bg-control-gradient);
   padding: 7px 9px
 }
 
@@ -271,9 +299,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: 7px 9px;
   color: var(--text-muted);
   font-size: 11px;
   font-weight: 500;
@@ -287,6 +313,8 @@
 .sub-trigger-meta {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: 6px;
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);

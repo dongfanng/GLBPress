@@ -2,17 +2,23 @@
 
 :root {
   font-family: Inter,"Segoe UI","Microsoft YaHei",sans-serif;
-  --bg-panel: #18211F;
-  --bg-control: #212D2A;
-  --bg-surface-hover: #2B3B37;
-  --bg-surface-active: #1E463A;
-  --border-hover: #4B6A61;
-  --bg-viewport: radial-gradient(circle at 50% 45%, #2D3D39 0%, #1C2724 100%);
-  --border-subtle: #354843;
-  --text-primary: #F0FDF7;
-  --text-muted: #A7C0B8;
+  --bg-canvas: #070A0D;
+  --bg-panel: #0D1116;
+  --bg-panel-elevated: rgba(20, 27, 34, .72);
+  --bg-control: #141B22;
+  --bg-control-gradient: linear-gradient(180deg, #19222B 0%, #12181F 100%);
+  --bg-surface-hover: #1C252F;
+  --bg-surface-active: rgba(16, 185, 129, .14);
+  --border-hover: rgba(255, 255, 255, .16);
+  --border-active: rgba(52, 211, 153, .55);
+  --bg-viewport: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, .16) 0%, rgba(12, 24, 22, .55) 36%, #070A0D 82%);
+  --border-subtle: rgba(255, 255, 255, .08);
+  --text-primary: #F0F6F4;
+  --text-muted: #9FB0BE;
   --accent-fg: #052E16;
   --highlight: #34D399;
+  --primary-bright: #1FE39B;
+  --glow-primary: 0 0 20px rgba(16, 185, 129, .28);
   --danger: #F87171;
   --warning: #FBBF24;
   color: var(--text-primary);

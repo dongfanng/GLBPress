@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import type { CompressionConfig, TextureFormat } from '../types/compression';
 import { compressionPresets, matchPreset, presetTemplates } from '../presets/compressionPresets';
 import { Badge } from './ui/badge';
@@ -48,7 +48,7 @@ export function ControlPanel({
     <div className="control-panel">
       <div className="section-heading">
         <h2>压缩设置</h2>
-        {activePreset === null && <Badge>自定义</Badge>}
+        {activePreset === null ? <Badge>自定义</Badge> : <SlidersHorizontal size={15} aria-hidden="true" />}
       </div>
 
       <div className="config-group">
@@ -128,8 +128,8 @@ export function ControlPanel({
 
           {showQuantize && (
             <Collapsible open={quantizeOpen} onOpenChange={setQuantizeOpen} className="sub-collapsible">
-              <CollapsibleTrigger className="sub-trigger">
-                <span>量化精度</span>
+              <span className="sub-label" id="quantize-label">量化精度</span>
+              <CollapsibleTrigger className="sub-trigger" aria-labelledby="quantize-label">
                 <span className="sub-trigger-meta">
                   <span>{config.positionBits}/{config.normalBits}/{config.texcoordBits} bit</span>
                   <ChevronDown size={14} className={quantizeOpen ? 'expanded' : ''} />

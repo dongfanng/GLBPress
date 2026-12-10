@@ -1,4 +1,4 @@
-import { Grid3X3, Upload } from 'lucide-react';
+import { Box, Grid3X3, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import * as THREE from 'three';
@@ -10,7 +10,6 @@ import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { Dropzone } from './Dropzone';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
-import { Switch } from './ui/switch';
 
 interface Viewer {
   scene: THREE.Scene;
@@ -20,6 +19,7 @@ interface Viewer {
   loader: GLTFLoader;
   draco: DRACOLoader;
   ktx: KTX2Loader | null;
+  grid: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   groups: [THREE.Object3D | null, THREE.Object3D | null];
   token: number[];
   updateRendering: () => void;
@@ -114,6 +114,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
 
   const [active, setActive] = useState<0 | 1>(0);
   const [wire, setWire] = useState(false);
+  const [showGrid, setShowGrid] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -217,7 +218,29 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
     const container = host.current!;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 10000);
-    camera.position.set(3, 2, 3);
+    camera.position.set(0, 3.2, 6.8);
+
+    const grid = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uCellSize: { value: 0.07 } },
+      vertexShader: `varying vec2 vPosition;
+        void main() { vPosition = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vPosition;
+        uniform float uCellSize;
+        void main() {
+          vec2 coord = vPosition / uCellSize;
+          vec2 width = max(fwidth(coord), vec2(0.0001));
+          vec2 lines = abs(fract(coord - 0.5) - 0.5) / width;
+          float line = 1.0 - min(min(lines.x, lines.y), 1.0);
+          float axis = 1.0 - min(min(abs(coord.x) / width.x, abs(coord.y) / width.y), 1.0);
+          float fade = 1.0 - smoothstep(0.18, 0.5, length(vPosition));
+          gl_FragColor = vec4(0.12, 0.78, 0.50, (line * 0.28 + axis * 0.12) * fade);
+        }`,
+    }));
+    grid.rotation.x = -Math.PI / 2;
+    grid.scale.setScalar(12);
+    scene.add(grid);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setClearColor(0x000000, 0);
@@ -248,6 +271,7 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
       loader,
       draco,
       ktx: null,
+      grid,
       groups: [null, null],
       token: [0, 0],
       updateRendering: () => {},
@@ -297,6 +321,8 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
         if (group) disposeModel(group);
       }
       controls.dispose();
+      grid.geometry.dispose();
+      grid.material.dispose();
       draco.dispose();
       state.ktx?.dispose();
       renderer.dispose();
@@ -321,6 +347,13 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
     });
     state.updateRendering();
   }, [active, original, compressed]);
+
+  useEffect(() => {
+    const state = viewer.current;
+    if (!state) return;
+    state.grid.visible = showGrid;
+    state.updateRendering();
+  }, [showGrid]);
 
   useEffect(() => {
     const state = viewer.current;
@@ -410,6 +443,11 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
           const size = box.getSize(new THREE.Vector3());
           const radius = Math.max(size.x, size.y, size.z) || 1;
 
+          state.grid.position.set(center.x, box.min.y - radius * 0.002, center.z);
+          state.grid.scale.setScalar(radius * 6);
+          const cell = Math.pow(10, Math.floor(Math.log10(radius)));
+          state.grid.material.uniforms.uCellSize.value = cell * 0.7 / (radius * 6);
+
           state.controls.target.copy(center);
           state.camera.position.copy(center).add(new THREE.Vector3(radius * 1.4, radius, radius * 1.4));
           state.camera.near = radius / 1000;
@@ -480,10 +518,10 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
             <span>{original ? '更换模型' : '上传模型'}</span>
           </Button>
 
-          <label>
-            <Grid3X3 size={14} />
-            <Switch checked={wire} onCheckedChange={setWire} /> 线框
-          </label>
+          <div className="viewport-display-toggle" role="group" aria-label="视图显示">
+            <Button variant="ghost" aria-label="网格" title="网格" aria-pressed={showGrid} className={showGrid ? 'selected' : ''} onClick={() => setShowGrid(value => !value)}><Grid3X3 size={14} /></Button>
+            <Button variant="ghost" aria-label="线框" title="线框" aria-pressed={wire} className={wire ? 'selected' : ''} onClick={() => setWire(value => !value)}><Box size={14} /></Button>
+          </div>
         </div>
       </div>
 
@@ -496,11 +534,13 @@ export function Viewport3D({ original, compressed, onFile, onStats }: Viewport3D
             className="viewport-empty-card"
             onClick={openPicker}
           >
+            <span className="viewport-empty-inner">
             <span className="viewport-empty-icon" aria-hidden="true">
               <Upload size={20} />
             </span>
             <strong className="viewport-empty-title">上传 GLB 模型，开始预览</strong>
             <small className="viewport-empty-subtitle">点击选择本地文件，或直接拖入 .glb</small>
+            </span>
           </button>
         </div>
       )}

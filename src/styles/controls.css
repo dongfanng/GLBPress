@@ -36,7 +36,7 @@
   justify-content: space-between;
   width: 100%;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-control);
+  background: var(--bg-control-gradient);
   color: var(--text-primary);
   border-radius: 6px;
   padding: 6px 7px;
@@ -99,7 +99,7 @@
 .ui-slider-range {
   position: absolute;
   height: 100%;
-  background: var(--primary);
+  background: linear-gradient(90deg, var(--primary), var(--primary-bright));
   border-radius: 4px
 }
 
@@ -138,7 +138,7 @@
 
 .ui-switch-thumb[data-state=checked] {
   transform: translateX(14px);
-  background: var(--accent-fg)
+  background: #fff
 }
 
 .ui-progress {

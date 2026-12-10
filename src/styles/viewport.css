@@ -28,7 +28,8 @@
 
 .viewport-toolbar div,.viewport-toolbar label {
   pointer-events: auto;
-  background: rgba(24,33,31,.87);
+  background: rgba(20,27,34,.72);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
   padding: 4px
@@ -62,7 +63,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 24px 10vh;
+  padding: 24px;
   color: var(--text-muted);
   font-size: 13px;
   pointer-events: none;
@@ -96,8 +97,9 @@
 }
 
 .viewport-toolbar .ui-button.selected {
-  background: var(--primary);
-  color: var(--accent-fg)
+  background: var(--bg-surface-active);
+  color: var(--highlight);
+  box-shadow: 0 0 12px rgba(16,185,129,.2)
 }
 
 @keyframes dropzone-fade-in {
@@ -123,7 +125,7 @@ to {
 
 .viewport-toolbar .viewport-replace-btn {
   pointer-events: auto;
-  background: rgba(24,33,31,.87);
+  background: rgba(20,27,34,.72);
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
   padding: 8px 12px;
@@ -141,6 +143,7 @@ to {
 }
 
 .viewport-empty-card {
+  --empty-card-offset: calc(-0.5 * var(--topbar-height) + clamp(-32px, -3vh, -12px));
   pointer-events: auto;
   display: flex;
   flex-direction: column;
@@ -148,28 +151,44 @@ to {
   justify-content: center;
   gap: 7px;
   width: min(100%, 380px);
-  min-height: 200px;
-  padding: 32px 36px;
-  border: 1.5px dashed rgba(167,192,184,.28);
+  aspect-ratio: 1.618 / 1;
+  padding: 10px;
+  border: 1px solid var(--border-hover);
   border-radius: 14px;
-  background: rgba(30,42,39,.82);
+  background: rgba(20,27,34,.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--text-muted);
   text-align: center;
   cursor: pointer;
+  transform: translateY(var(--empty-card-offset));
   transition: border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease
+}
+
+.viewport-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  flex: 1;
+  padding: 20px;
+  border: 1px dashed rgba(52,211,153,.4);
+  border-radius: 9px;
+  background: radial-gradient(circle at center, rgba(16,185,129,.10), transparent 70%);
+  box-shadow: inset 0 0 20px rgba(16,185,129,.05)
 }
 
 .viewport-empty-card:hover {
   border-color: rgba(52,211,153,.58);
   background: rgba(43,59,55,.92);
   box-shadow: 0 12px 32px rgba(0,0,0,.28),0 0 0 1px rgba(16,185,129,.14);
-  transform: translateY(-1px)
+  transform: translateY(calc(var(--empty-card-offset) - 1px))
 }
 
 .viewport-empty-card:active {
-  transform: translateY(0)
+  transform: translateY(var(--empty-card-offset))
 }
 
 .viewport-empty-card:focus-visible {
@@ -185,7 +204,8 @@ to {
   height: 46px;
   margin-bottom: 6px;
   border-radius: 11px;
-  background: rgba(16,185,129,.12);
+  background: linear-gradient(135deg, rgba(31,227,155,.28), rgba(16,185,129,.08));
+  box-shadow: var(--glow-primary);
   border: 1px solid rgba(52,211,153,.22);
   color: var(--highlight);
   transition: background-color .18s ease,border-color .18s ease,transform .18s ease
